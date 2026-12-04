@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rangeProblem, hourFree, canCustomerCancel, normalizePhone, hourLabel, type Slot } from "./rules.ts";
+import { rangeProblem, hourFree, canCustomerCancel, normalizePhone, hourLabel, hourDate, type Slot } from "./rules.ts";
 
 const now = Date.UTC(2026, 11, 4);
 const later = now + 10 * 3600_000;
@@ -76,4 +76,10 @@ test("phones and labels", () => {
   assert.equal(normalizePhone("12345"), null);
   assert.equal(hourLabel(25), "١ بالليل");
   assert.equal(hourLabel(13), "١ الضهر");
+});
+
+test("studio hours are Cairo time whatever the visitor's clock (matches firestore.rules startAt)", () => {
+  assert.equal(hourDate("2026-12-04", 8).toISOString(), "2026-12-04T06:00:00.000Z"); // winter: UTC+2
+  assert.equal(hourDate("2026-12-04", 25).toISOString(), "2026-12-04T23:00:00.000Z"); // 1 AM next day
+  assert.equal(hourDate("2026-07-01", 8).toISOString(), "2026-07-01T05:00:00.000Z"); // summer time: UTC+3
 });

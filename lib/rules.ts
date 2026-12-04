@@ -113,10 +113,24 @@ export function rangeLabel(start: number, end: number) {
   return `من ${hourLabel(start)} لـ${hourLabel(end)}`;
 }
 
-/** Local Date of a studio hour on a studio day (hours past 24 roll into the next day). */
+/** Cairo's offset from UTC in hours on a given day (2 in winter, 3 in summer time). */
+export function cairoOffset(date: string): number {
+  const [y, m, d] = date.split("-").map(Number);
+  const noon = new Date(Date.UTC(y, m - 1, d, 12));
+  const name = new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", timeZoneName: "shortOffset" })
+    .formatToParts(noon).find((p) => p.type === "timeZoneName")?.value ?? "GMT+2";
+  const n = Number(name.replace("GMT", "") || 0);
+  return Number.isFinite(n) ? n : 2;
+}
+
+/**
+ * The moment a studio hour starts, in Cairo time whatever the visitor's own clock
+ * says (hours past 24 roll into the next day). firestore.rules checks a booking's
+ * startAt against the same calculation.
+ */
 export function hourDate(date: string, hour: number): Date {
   const [y, m, d] = date.split("-").map(Number);
-  return new Date(y, m - 1, d, hour, 0, 0, 0);
+  return new Date(Date.UTC(y, m - 1, d, hour) - cairoOffset(date) * 3600_000);
 }
 
 export function canCustomerCancel(status: Status, date: string, start: number, now: number): boolean {
