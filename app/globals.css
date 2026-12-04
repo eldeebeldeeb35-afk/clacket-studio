@@ -82,3 +82,8 @@ input[type="date"].field { color-scheme: dark; }
     linear-gradient(to bottom, transparent 72%, rgb(13 11 9 / .6)),
     var(--color-slate);
 }
+
+/* Wide tables and strips scroll inside their own box. Without paint containment
+   a phone browser widened the whole page to the table's width (1300px) and the
+   visitor saw an empty black screen. */
+.overflow-x-auto { contain: paint; }
