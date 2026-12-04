@@ -79,7 +79,7 @@ function BookingRow({ b, all, now }: { b: Booking; all: Booking[]; now: number }
         <span className={`self-start rounded-full px-3 py-1 text-sm font-bold ${STATUS_STYLE[b.status]}`}>{STATUS_NAME[b.status]}</span>
       </div>
       {b.status === "pending" && hardClash && <p className="mt-3 text-rec font-bold">مينفعش توافق: {hardClash} (فيه حجز متأكد في نفس الوقت)</p>}
-      {b.status === "pending" && softClash && <p className="mt-3 text-tape-ink bg-tape/40 rounded px-2 py-1">تنبيه: {softClash} فيه طلب تاني مستني على نفس الوقت.</p>}
+      {b.status === "pending" && softClash && <p className="mt-3 text-tape bg-tape/10 border border-tape/40 rounded-lg px-3 py-1.5">تنبيه: {softClash} فيه طلب تاني مستني على نفس الوقت.</p>}
       {expired && <p className="mt-3 text-sm text-rec">عدّى عليه ٢٤ ساعة من غير رد، فالميعاد مبقاش ماسكه. لو وافقت دلوقتي اتأكد إن مفيش تعارض.</p>}
       {(b.status === "pending" || b.status === "approved") && (
         <div className="mt-4 flex flex-wrap gap-2 items-end">
@@ -287,7 +287,7 @@ function LocationsTab() {
               {photos.filter((p) => p.locationId === l.id).map((p) => (
                 <div key={p.id} className="relative">
                   <img src={p.data} alt="" className="h-24 w-32 object-cover rounded-lg" />
-                  <button className="absolute top-1 left-1 bg-ink/80 text-chalk rounded px-1.5 text-xs" onClick={() => confirm("تمسح الصورة دي؟") && deleteDoc(doc(db, "photos", p.id))}>امسح</button>
+                  <button className="absolute top-1 left-1 bg-black/70 text-chalk rounded px-1.5 text-xs" onClick={() => confirm("تمسح الصورة دي؟") && deleteDoc(doc(db, "photos", p.id))}>امسح</button>
                 </div>
               ))}
               <label className="btn btn-tape !min-h-10 cursor-pointer">
@@ -303,6 +303,7 @@ function LocationsTab() {
 }
 
 function Customers() {
+  const { isOwner, user: me } = useAuth();
   const [users, setUsers] = useState<{ id: string; name: string; phone: string; audience?: string; email?: string }[] | null>(null);
   const [admins, setAdmins] = useState<Set<string>>(new Set());
   useEffect(() => onSnapshot(query(collection(db, "users"), orderBy("createdAt", "desc")),
@@ -310,7 +311,7 @@ function Customers() {
   useEffect(() => onSnapshot(collection(db, "admins"), (s) => setAdmins(new Set(s.docs.map((d) => d.id))), () => {}), []);
   async function toggle(id: string, name: string) {
     if (admins.has(id)) { if (confirm(`تشيل صلاحية الأدمن من ${name}؟`)) await deleteDoc(doc(db, "admins", id)); }
-    else if (confirm(`تخلي ${name} أدمن؟ هيقدر يوافق على الحجوزات ويغيّر الأسعار.`)) await setDoc(doc(db, "admins", id), { name });
+    else if (confirm(`تخلي ${name} أدمن؟ هيقدر يوافق على الحجوزات ويغيّر الأسعار.`)) await setDoc(doc(db, "admins", id), { name: name.slice(0, 80) });
   }
   if (!users) return <p className="text-mute">بنجيب العملاء…</p>;
   return (
@@ -324,7 +325,11 @@ function Customers() {
               <td className="py-2.5 font-bold">{u.name}</td>
               <td><a dir="ltr" className="underline" href={`tel:${u.phone}`}>{u.phone}</a></td>
               <td>{u.audience && AUDIENCES[u.audience as keyof typeof AUDIENCES]?.one}</td>
-              <td className="text-end"><button className="text-sm underline" onClick={() => toggle(u.id, u.name)}>{admins.has(u.id) ? "شيل الأدمن" : "خليه أدمن"}</button></td>
+              <td className="text-end">
+                {isOwner && u.id !== me?.uid
+                  ? <button className="text-sm underline" onClick={() => toggle(u.id, u.name)}>{admins.has(u.id) ? "شيل الأدمن" : "خليه أدمن"}</button>
+                  : admins.has(u.id) && <span className="text-sm text-mute">أدمن</span>}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -350,10 +355,10 @@ export function AdminPage() {
   return (
     <div>
       <h1 className="text-4xl md:text-5xl">لوحة الاستوديو</h1>
-      <div role="tablist" className="mt-6 flex gap-1 overflow-x-auto border-b-2 border-ink">
+      <div role="tablist" className="mt-6 flex gap-1 overflow-x-auto border-b-2 border-tape/60">
         {TABS.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-            className={`px-4 py-2.5 rounded-t-lg whitespace-nowrap font-bold ${tab === t.id ? "bg-ink text-chalk" : "hover:bg-card"}`}>
+            className={`px-4 py-2.5 rounded-t-lg whitespace-nowrap font-bold ${tab === t.id ? "bg-tape text-tape-ink" : "hover:bg-card"}`}>
             {t.label}{t.id === "requests" && pendingCount > 0 && <span className="ms-2 rounded-full bg-tape text-tape-ink px-2 text-sm">{pendingCount.toLocaleString("ar-EG")}</span>}
           </button>
         ))}

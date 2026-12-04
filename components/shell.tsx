@@ -37,12 +37,12 @@ export function Nav() {
     <header className="bg-paper/95 backdrop-blur border-b border-line sticky top-0 z-30">
       <div className="mx-auto max-w-6xl px-4 h-16 flex items-center gap-6">
         <Link href="/" className="flex items-center shrink-0" onClick={() => setOpen(false)} aria-label="استوديو كلاكت، الرئيسية">
-          <img src={`${BASE}/brand/logo-ink.png`} alt="Studio Klakit" className="h-12 w-auto" width={987} height={539} />
+          <img src={`${BASE}/brand/logo-gold.png`} alt="Studio Klakit" className="h-12 w-auto" width={987} height={539} />
         </Link>
         <nav className="hidden md:flex items-center gap-5 text-[0.95rem]">
           {links.map((l) => (
             <Link key={l.href} href={l.href}
-              className={`hover:text-ink ${path?.startsWith(l.href) ? "text-ink font-bold" : "text-mute"}`}>{l.label}</Link>
+              className={`hover:text-ink ${path?.startsWith(l.href) ? "text-tape font-bold" : "text-mute"}`}>{l.label}</Link>
           ))}
         </nav>
         <div className="ms-auto flex items-center gap-3">

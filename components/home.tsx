@@ -21,9 +21,9 @@ export function HeroSlate() {
     <section className="mx-auto max-w-6xl px-4 pt-8 md:pt-12">
       <div className="relative">
         {/* the clapper stick, hinged at the right (start) edge in RTL */}
-        <div className="clap-stick stripes h-12 md:h-16 rounded-t-xl border-4 border-ink" aria-hidden="true" />
-        <div className="stripes h-6 md:h-8 border-x-4 border-ink" aria-hidden="true" />
-        <div className="stage text-chalk rounded-b-xl border-4 border-t-0 border-ink px-5 md:px-10 pt-8 md:pt-10 pb-6">
+        <div className="clap-stick stripes h-12 md:h-16 rounded-t-xl border-4 border-slate" aria-hidden="true" />
+        <div className="stripes h-6 md:h-8 border-x-4 border-slate" aria-hidden="true" />
+        <div className="stage text-chalk rounded-b-xl border-4 border-t-0 border-slate px-5 md:px-10 pt-8 md:pt-10 pb-6">
           <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-4">
             <h1 className="text-[2.6rem] leading-[1.15] md:text-7xl md:leading-[1.1] max-w-[14ch] order-1">{hero.title}</h1>
             <img src={`${BASE}/brand/logo-white.png`} alt="Studio Klakit" width={987} height={539}
@@ -65,7 +65,7 @@ export function WhoAreYou() {
               <span className="block text-mute mt-1 max-w-[60ch]">{audienceCopy[a].body}</span>
             </span>
             <span className="flex flex-wrap gap-2 md:justify-end md:max-w-64">
-              {AUDIENCES[a].services.map((s) => <span key={s} className="rounded-full border border-ink/25 px-3 py-0.5 text-sm whitespace-nowrap">{SERVICES[s].name}</span>)}
+              {AUDIENCES[a].services.map((s) => <span key={s} className="rounded-full border border-tape/40 px-3 py-0.5 text-sm whitespace-nowrap">{SERVICES[s].name}</span>)}
             </span>
           </Link>
         ))}
@@ -84,7 +84,7 @@ export function TodayInStudio() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="today" className="text-3xl md:text-4xl">النهارده في الاستوديو</h2>
-          <p className="text-mute mt-1">الشاشة واحدة والكاميرات ٣. الأحمر محجوز، والنقط الغامقة كاميرات فاضية.</p>
+          <p className="text-mute mt-1">الشاشة واحدة والكاميرات ٣. الأحمر محجوز، وكل نقطة منوّرة كاميرا فاضية.</p>
         </div>
         <Link href="/book/" className="btn btn-ink">اختار ميعادك</Link>
       </div>
@@ -131,7 +131,7 @@ export function HowToBook() {
       <h2 id="how" className="text-3xl md:text-4xl">إزاي تحجز</h2>
       <ol className="mt-6 grid md:grid-cols-3 gap-6">
         {steps.map((s, i) => (
-          <li key={i} className="border-t-4 border-ink pt-4">
+          <li key={i} className="border-t-2 border-tape/60 pt-4">
             <span className="font-display text-5xl text-tape [-webkit-text-stroke:1.5px_var(--color-ink)]">{["١", "٢", "٣"][i]}</span>
             <h3 className="text-2xl mt-1">{s.title}</h3>
             <p className="text-mute mt-1">{s.body}</p>

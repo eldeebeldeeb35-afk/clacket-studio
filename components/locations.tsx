@@ -9,7 +9,7 @@ export function LocationTile({ loc, photo, onOpen }: { loc: Location; photo?: Ph
       {photo
         ? <img src={photo.data} alt={loc.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
         : <div className="absolute inset-0 grid place-items-center text-mute text-sm bg-[repeating-linear-gradient(-45deg,transparent_0_12px,rgb(0_0_0/.03)_12px_24px)]">الصورة هتنزل قريب</div>}
-      <span className="absolute bottom-0 inset-x-0 p-3 pt-10 bg-gradient-to-t from-ink/85 to-transparent text-chalk font-bold text-start">{loc.name}</span>
+      <span className="absolute bottom-0 inset-x-0 p-3 pt-10 bg-gradient-to-t from-black/85 to-transparent text-chalk font-bold text-start">{loc.name}</span>
     </>
   );
   const cls = "relative block aspect-[4/3] overflow-hidden rounded-xl border border-line bg-card";
@@ -33,7 +33,7 @@ export function LocationsGallery() {
         {locs.map((l) => <LocationTile key={l.id} loc={l} photo={photos.find((p) => p.locationId === l.id)} onOpen={() => setOpen(l)} />)}
       </div>
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={open.name} className="fixed inset-0 z-50 bg-ink/90 overflow-y-auto p-4" onClick={() => setOpen(null)}>
+        <div role="dialog" aria-modal="true" aria-label={open.name} className="fixed inset-0 z-50 bg-black/85 overflow-y-auto p-4" onClick={() => setOpen(null)}>
           <div className="mx-auto max-w-4xl bg-paper rounded-xl p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-between items-start gap-4">
               <div>

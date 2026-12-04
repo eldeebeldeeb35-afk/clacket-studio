@@ -28,7 +28,7 @@ function AudiencePick({ value, onChange }: { value: string; onChange: (v: Audien
       <legend className="label">إنت مين؟</legend>
       <div className="flex flex-wrap gap-2">
         {(Object.keys(AUDIENCES) as AudienceId[]).map((a) => (
-          <label key={a} className={`cursor-pointer rounded-full border-2 px-4 py-1.5 ${value === a ? "bg-ink text-chalk border-ink" : "border-line bg-card"}`}>
+          <label key={a} className={`cursor-pointer rounded-full border-2 px-4 py-1.5 ${value === a ? "bg-tape text-tape-ink border-tape" : "border-line bg-card"}`}>
             <input type="radio" name="aud" className="sr-only" checked={value === a} onChange={() => onChange(a)} />{AUDIENCES[a].one}
           </label>
         ))}

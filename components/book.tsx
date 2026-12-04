@@ -17,9 +17,9 @@ interface Draft { audience: AudienceId | ""; service: ServiceId | ""; date: stri
 
 function Step({ n, title, children, done }: { n: string; title: string; children: React.ReactNode; done?: boolean }) {
   return (
-    <section className="border-t-2 border-ink pt-5 mt-8 first:mt-0">
+    <section className="border-t border-line pt-5 mt-8 first:mt-0">
       <h2 className="text-2xl flex items-center gap-3">
-        <span className={`inline-grid place-items-center w-9 h-9 rounded-full text-lg ${done ? "bg-ink text-chalk" : "bg-tape text-tape-ink"}`}>{n}</span>{title}
+        <span className={`inline-grid place-items-center w-9 h-9 rounded-full text-lg ${done ? "bg-tape text-tape-ink" : "bg-tape text-tape-ink"}`}>{n}</span>{title}
       </h2>
       <div className="mt-4">{children}</div>
     </section>
@@ -29,7 +29,7 @@ function Step({ n, title, children, done }: { n: string; title: string; children
 function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      className={`rounded-xl border-2 px-4 py-2.5 text-start ${on ? "bg-ink text-chalk border-ink" : "bg-card border-line hover:border-ink"}`}>{children}</button>
+      className={`rounded-xl border-2 px-4 py-2.5 text-start ${on ? "bg-tape text-tape-ink border-tape" : "bg-card border-line hover:border-tape"}`}>{children}</button>
   );
 }
 
@@ -109,7 +109,7 @@ export function BookPage() {
         date: d.date, start: d.start, end: d.end, startAt: Timestamp.fromDate(hourDate(d.date, d.start)),
         location: svc?.atStudio ? d.location : "", locationName: svc?.atStudio && loc ? loc.name : "",
         address: svc?.atStudio ? "" : d.address.trim().slice(0, 300), notes: d.notes.trim().slice(0, 1500),
-        price: price ? price * (d.end - d.start) : null, status: "pending", adminNote: "",
+        price: price != null ? price * (d.end - d.start) : null, status: "pending", adminNote: "",
         createdAt: serverTimestamp(), expiresAt,
       });
       b.set(doc(db, "slots", ref.id), {

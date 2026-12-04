@@ -29,7 +29,7 @@ export function DayStrip({ slots, now, dark = false }: { slots: Slot[]; now: num
               return (
                 <td key={h} className={`h-9 rounded-md text-center ${left === 0 ? "bg-rec/85 text-white" : dark ? "bg-chalk/15" : "bg-card border border-line"}`}>
                   <span className="sr-only">فاضي {ar(left)} من ٣</span>
-                  <span aria-hidden="true" className="tracking-widest">{"●".repeat(left)}<span className="opacity-30">{"●".repeat(CAPACITY.cams - left)}</span></span>
+                  <span aria-hidden="true" className="tracking-widest"><span className="text-tape">{"●".repeat(left)}</span><span className="opacity-30">{"●".repeat(CAPACITY.cams - left)}</span></span>
                 </td>
               );
             })}
@@ -64,7 +64,7 @@ export function HourPicker({ slots, service, now, start, end, onChange, minHour 
           return (
             <button key={h} type="button" onClick={() => tap(h)} disabled={!ok} aria-pressed={sel}
               className={`rounded-lg border-2 py-2.5 px-1 text-center leading-tight transition-colors
-                ${sel ? "bg-ink text-chalk border-ink" : ok ? "bg-card border-line hover:border-ink" : "bg-paper border-transparent text-mute/60 cursor-not-allowed"}`}>
+                ${sel ? "bg-tape text-tape-ink border-tape" : ok ? "bg-card border-line hover:border-tape" : "bg-paper border-transparent text-mute/60 cursor-not-allowed"}`}>
               <span className="block font-bold">{hourLabel(h)}</span>
               <span className="block text-xs mt-0.5">{sel ? "اخترتها" : ok ? "فاضية" : reason}</span>
             </button>
