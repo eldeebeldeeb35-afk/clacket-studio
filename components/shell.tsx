@@ -20,6 +20,8 @@ export function Mark({ className = "" }: { className?: string }) {
   );
 }
 
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const LINKS = [
   { href: "/services/", label: "الخدمات والأسعار" },
   { href: "/locations/", label: "اللوكيشنات" },
@@ -34,9 +36,8 @@ export function Nav() {
   return (
     <header className="bg-paper/95 backdrop-blur border-b border-line sticky top-0 z-30">
       <div className="mx-auto max-w-6xl px-4 h-16 flex items-center gap-6">
-        <Link href="/" className="flex items-center gap-2 text-ink" onClick={() => setOpen(false)}>
-          <Mark className="w-8 h-7" />
-          <span className="font-display text-2xl leading-none pt-1">كلاكت</span>
+        <Link href="/" className="flex items-center shrink-0" onClick={() => setOpen(false)} aria-label="استوديو كلاكت، الرئيسية">
+          <img src={`${BASE}/brand/logo-ink.png`} alt="Studio Klakit" className="h-12 w-auto" width={987} height={539} />
         </Link>
         <nav className="hidden md:flex items-center gap-5 text-[0.95rem]">
           {links.map((l) => (
@@ -69,11 +70,12 @@ export function Nav() {
 export function Footer() {
   const s = useSettings();
   return (
-    <footer className="mt-20 bg-ink text-chalk">
+    <footer className="mt-20 bg-slate text-chalk">
       <div className="stripes-thin h-3" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2"><Mark className="w-8 h-7 text-chalk" /><span className="font-display text-2xl pt-1">استوديو كلاكت</span></div>
+          <img src={`${BASE}/brand/logo-white.png`} alt="Studio Klakit" className="h-20 w-auto" width={987} height={539} />
+          <p className="font-display text-2xl mt-2">استوديو كلاكت</p>
           <p className="text-chalk-dim mt-3 text-sm">مفتوح كل يوم من ٨ الصبح لـ٢ بالليل.</p>
         </div>
         <div className="text-sm space-y-1.5">

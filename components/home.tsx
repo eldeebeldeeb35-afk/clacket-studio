@@ -6,6 +6,7 @@ import { audienceCopy, faq, hero, steps } from "@/content/copy";
 import { useLocations, usePhotos, useSlots } from "./data";
 import { DayStrip } from "./daygrid";
 import { LocationTile } from "./locations";
+import { BASE } from "./shell";
 
 function useNow() {
   const [now, setNow] = useState(() => Date.now());
@@ -22,12 +23,16 @@ export function HeroSlate() {
         {/* the clapper stick, hinged at the right (start) edge in RTL */}
         <div className="clap-stick stripes h-12 md:h-16 rounded-t-xl border-4 border-ink" aria-hidden="true" />
         <div className="stripes h-6 md:h-8 border-x-4 border-ink" aria-hidden="true" />
-        <div className="bg-slate text-chalk rounded-b-xl border-4 border-t-0 border-ink px-5 md:px-10 pt-8 md:pt-12 pb-6">
-          <p className="flex items-center gap-2 text-chalk-dim text-sm">
+        <div className="stage text-chalk rounded-b-xl border-4 border-t-0 border-ink px-5 md:px-10 pt-8 md:pt-10 pb-6">
+          <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-4">
+            <h1 className="text-[2.6rem] leading-[1.15] md:text-7xl md:leading-[1.1] max-w-[14ch] order-1">{hero.title}</h1>
+            <img src={`${BASE}/brand/logo-white.png`} alt="Studio Klakit" width={987} height={539}
+              className="w-56 md:w-80 h-auto order-2 md:-mt-2 drop-shadow-[0_6px_24px_rgb(0_0_0/.6)]" />
+          </div>
+          <p className="flex items-center gap-2 text-chalk-dim text-sm mt-4">
             <span className="rec-dot inline-block w-2.5 h-2.5 rounded-full bg-rec" aria-hidden="true" />
-            استوديو كلاكت
+            استوديو كلاكت، شغّال النهارده
           </p>
-          <h1 className="text-[2.6rem] leading-[1.15] md:text-7xl md:leading-[1.1] mt-3 max-w-[16ch]">{hero.title}</h1>
           <p className="text-chalk/85 text-lg md:text-xl mt-5 max-w-[52ch]">{hero.sub}</p>
           <div className="flex flex-wrap gap-3 mt-8">
             <Link href="/book/" className="btn btn-tape text-lg">احجز ميعاد</Link>
