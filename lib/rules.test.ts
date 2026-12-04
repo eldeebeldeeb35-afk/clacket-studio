@@ -64,7 +64,7 @@ test("skipId ignores the booking being approved", () => {
 });
 
 test("cancel window", () => {
-  const n = new Date(2026, 11, 10, 9).getTime();
+  const n = hourDate("2026-12-10", 9).getTime(); // 9 AM Cairo
   assert.equal(canCustomerCancel("approved", "2026-12-11", 10, n), true);
   assert.equal(canCustomerCancel("approved", "2026-12-11", 8, n), false);
   assert.equal(canCustomerCancel("pending", "2026-12-10", 10, n), true);
