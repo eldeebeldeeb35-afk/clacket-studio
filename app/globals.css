@@ -1,36 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #eef0f2;
-  --color-card: #ffffff;
-  --color-ink: #1a2024;
-  --color-mute: #5d6770;
-  --color-line: #cfd4da;
-  --color-slate: #16120e;
-  --color-slate-2: #241d16;
-  --color-chalk: #f3f1ea;
-  --color-chalk-dim: #c2b8aa;
-  --color-tape: #ecb55a;
-  --color-tape-ink: #2a1c05;
-  --color-rec: #e23b3b;
-  --color-ok: #2f8f5b;
-  --font-display: var(--font-lalezar), "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-body: var(--font-plex), system-ui, sans-serif;
+  /* Same family as the owner's other sites: dark warm night, gold, Kufic type */
+  --color-paper: #0d0b09;
+  --color-card: #1c1813;
+  --color-ink: #f1e9dc;
+  --color-mute: #b3a690;
+  --color-line: #3a3128;
+  --color-slate: #14110d;
+  --color-slate-2: #221d17;
+  --color-chalk: #f1e9dc;
+  --color-chalk-dim: #b3a690;
+  --color-tape: #d9ae5f;
+  --color-tape-ink: #0d0b09;
+  --color-rec: #e0574f;
+  --color-ok: #7fbf8a;
+  --font-display: var(--font-reem), var(--font-noto-kufi), system-ui, sans-serif;
+  --font-body: var(--font-noto-kufi), system-ui, sans-serif;
 }
 
-html { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; }
+html { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; color-scheme: dark; }
 body { overflow-x: clip; }
 body { font-family: var(--font-body); line-height: 1.75; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.25; letter-spacing: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.3; letter-spacing: 0; word-spacing: 0.18em; }
+.font-display { word-spacing: 0.18em; }
+::selection { background: rgb(217 174 95 / .35); }
 
 :focus-visible { outline: 3px solid var(--color-tape); outline-offset: 2px; border-radius: 4px; }
 
-/* clapper sticks: black and chalk diagonal stripes */
+/* clapper sticks: black and cream diagonal stripes */
 .stripes {
-  background: repeating-linear-gradient(-45deg, var(--color-ink) 0 26px, var(--color-chalk) 26px 52px);
+  background: repeating-linear-gradient(-45deg, #0d0b09 0 26px, var(--color-chalk) 26px 52px);
 }
 .stripes-thin {
-  background: repeating-linear-gradient(-45deg, var(--color-ink) 0 10px, var(--color-chalk) 10px 20px);
+  background: repeating-linear-gradient(-45deg, #0d0b09 0 10px, var(--color-tape) 10px 20px);
 }
 
 /* the clap: the top stick closes once when the page opens */
@@ -53,26 +56,29 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: 3rem; padding: 0 1.4rem; border-radius: .6rem; font-weight: 700;
+  min-height: 3rem; padding: 0 1.5rem; border-radius: 999px; font-weight: 700;
   transition: background-color .15s, color .15s, border-color .15s;
 }
 .btn-tape { background: var(--color-tape); color: var(--color-tape-ink); }
-.btn-tape:hover { background: #f5c676; }
+.btn-tape:hover { filter: brightness(1.1); }
 .btn-ghost { border: 2px solid currentColor; }
-.btn-ink { background: var(--color-ink); color: var(--color-chalk); }
-.btn-ink:hover { background: #2c353b; }
+.btn-ink { background: var(--color-tape); color: var(--color-tape-ink); }
+.btn-ink:hover { filter: brightness(1.1); }
+.btn-ghost:hover { background: rgb(217 174 95 / .1); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 
-.field { display: block; width: 100%; border: 1.5px solid var(--color-line); background: #fff;
+.field { display: block; width: 100%; border: 1.5px solid var(--color-line); background: var(--color-slate); color: var(--color-ink);
   border-radius: .55rem; padding: .7rem .9rem; font: inherit; }
-.field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgb(236 181 90 / .55); }
+.field:focus { outline: none; border-color: var(--color-tape); box-shadow: 0 0 0 3px rgb(217 174 95 / .3); }
+.field::placeholder { color: rgb(179 166 144 / .55); }
+input[type="date"].field { color-scheme: dark; }
 .label { display: block; font-weight: 700; margin-bottom: .35rem; font-size: .95rem; }
 
 /* the stage: warm spotlights on a dark set, like the logo photo */
 .stage {
   background:
-    radial-gradient(ellipse 55% 70% at 4% -10%, rgb(236 181 90 / .34), transparent 70%),
-    radial-gradient(ellipse 30% 40% at 102% 62%, rgb(236 181 90 / .22), transparent 70%),
-    linear-gradient(to bottom, transparent 72%, rgb(70 52 34 / .45)),
+    radial-gradient(ellipse 55% 70% at 4% -10%, rgb(217 174 95 / .30), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 102% 62%, rgb(217 174 95 / .18), transparent 70%),
+    linear-gradient(to bottom, transparent 72%, rgb(13 11 9 / .6)),
     var(--color-slate);
 }
