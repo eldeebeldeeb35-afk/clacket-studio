@@ -6,12 +6,12 @@
   --color-ink: #1a2024;
   --color-mute: #5d6770;
   --color-line: #cfd4da;
-  --color-slate: #24302c;
-  --color-slate-2: #2e3c37;
+  --color-slate: #16120e;
+  --color-slate-2: #241d16;
   --color-chalk: #f3f1ea;
-  --color-chalk-dim: #b9c1bc;
-  --color-tape: #f4c430;
-  --color-tape-ink: #2a2306;
+  --color-chalk-dim: #c2b8aa;
+  --color-tape: #ecb55a;
+  --color-tape-ink: #2a1c05;
   --color-rec: #e23b3b;
   --color-ok: #2f8f5b;
   --font-display: var(--font-lalezar), "IBM Plex Sans Arabic", system-ui, sans-serif;
@@ -57,7 +57,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.
   transition: background-color .15s, color .15s, border-color .15s;
 }
 .btn-tape { background: var(--color-tape); color: var(--color-tape-ink); }
-.btn-tape:hover { background: #ffd447; }
+.btn-tape:hover { background: #f5c676; }
 .btn-ghost { border: 2px solid currentColor; }
 .btn-ink { background: var(--color-ink); color: var(--color-chalk); }
 .btn-ink:hover { background: #2c353b; }
@@ -65,5 +65,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.
 
 .field { display: block; width: 100%; border: 1.5px solid var(--color-line); background: #fff;
   border-radius: .55rem; padding: .7rem .9rem; font: inherit; }
-.field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgb(244 196 48 / .55); }
+.field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgb(236 181 90 / .55); }
 .label { display: block; font-weight: 700; margin-bottom: .35rem; font-size: .95rem; }
+
+/* the stage: warm spotlights on a dark set, like the logo photo */
+.stage {
+  background:
+    radial-gradient(ellipse 55% 70% at 4% -10%, rgb(236 181 90 / .34), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 102% 62%, rgb(236 181 90 / .22), transparent 70%),
+    linear-gradient(to bottom, transparent 72%, rgb(70 52 34 / .45)),
+    var(--color-slate);
+}

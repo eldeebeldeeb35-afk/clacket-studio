@@ -8,7 +8,7 @@ const lalezar = Lalezar({ subsets: ["arabic", "latin"], weight: "400", variable:
 const plex = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["400", "500", "700"], variable: "--font-plex" });
 
 export const metadata: Metadata = {
-  title: "استوديو كلاكت | احجز ساعة تصوير",
+  title: "استوديو كلاكت Studio Klakit | احجز ساعة تصوير",
   description: "احجز ساعة تصوير في استوديو كلاكت: تصوير شاشة للمدرسين، إعلانات، تصوير عيادات وتصوير برّه الاستوديو. كل يوم من ٨ الصبح لـ٢ بالليل.",
 };
 
