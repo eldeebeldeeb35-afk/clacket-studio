@@ -1,0 +1,134 @@
+rules_version = '2';
+
+// Clacket studio bookings.
+// - The owner (Google sign-in with his own verified email, checked by hash so the
+//   address is not published) and anyone in admins/{uid} are admins.
+// - Customers read and write only their own profile and bookings.
+// - slots/{id} is the public copy of each booking (no names or phones), so
+//   everyone can see which hours are taken. It is created together with the
+//   booking of the same id and must match it.
+// - A customer may only cancel: any time while pending, and up to 24 hours
+//   before the start once approved.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwnerEmail() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && hashing.sha256(request.auth.token.email.lower()).toHexString().lower()
+           == '95a4ea35e9970d50a67e79e9b1f77e0b63326d47e9de4d077142e983659f9f18';
+    }
+    function isAdmin() {
+      return isOwnerEmail()
+        || (signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+
+    function serviceIds() { return ['screen', 'ad', 'outside', 'clinic']; }
+    function validHours(d) {
+      return d.start is int && d.end is int
+        && d.start >= 8 && d.end <= 26 && d.end - d.start >= 1;
+    }
+
+    match /admins/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'audience', 'email', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.audience in ['', 'teachers', 'doctors', 'creators'];
+      allow update: if (isMe(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'audience'])
+          && request.resource.data.name is string && request.resource.data.name.size() >= 2
+          && request.resource.data.name.size() <= 60)
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /bookings/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      // the admin also adds bookings agreed on the phone (already approved)
+      allow create: if isAdmin() || (signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'phone', 'audience', 'service', 'date', 'start', 'end',
+             'startAt', 'location', 'locationName', 'address', 'notes', 'price', 'status', 'adminNote', 'createdAt', 'expiresAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.adminNote == ''
+        && request.resource.data.get('service', '') in serviceIds()
+        && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && validHours(request.resource.data)
+        && request.resource.data.startAt is timestamp && request.resource.data.startAt > request.time
+        && request.resource.data.notes is string && request.resource.data.notes.size() <= 1500
+        && request.resource.data.address is string && request.resource.data.address.size() <= 300
+        && existsAfter(/databases/$(database)/documents/slots/$(id)));
+
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'cancelledAt'])
+            && request.resource.data.status == 'cancelled'
+            && (resource.data.status == 'pending'
+                || (resource.data.status == 'approved'
+                    && resource.data.startAt > request.time + duration.value(24, 'h'))));
+
+      allow delete: if isAdmin();
+    }
+
+    match /slots/{id} {
+      allow read: if true;
+
+      allow create: if isAdmin() || (signedIn()
+        && request.resource.data.keys().hasOnly(['date', 'start', 'end', 'service', 'status', 'expiresAt', 'location'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt >= request.time + duration.value(23, 'h')
+        && request.resource.data.expiresAt <= request.time + duration.value(25, 'h')
+        && request.resource.data.location is string && request.resource.data.location.size() <= 40
+        && getAfter(/databases/$(database)/documents/bookings/$(id)).data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/bookings/$(id)).data.date == request.resource.data.date
+        && getAfter(/databases/$(database)/documents/bookings/$(id)).data.start == request.resource.data.start
+        && getAfter(/databases/$(database)/documents/bookings/$(id)).data.end == request.resource.data.end
+        && getAfter(/databases/$(database)/documents/bookings/$(id)).data.get('service', '') == request.resource.data.get('service', ''));
+
+      allow update: if isAdmin()
+        || (signedIn()
+            && get(/databases/$(database)/documents/bookings/$(id)).data.uid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+            && request.resource.data.status == 'cancelled'
+            && getAfter(/databases/$(database)/documents/bookings/$(id)).data.status == 'cancelled');
+
+      allow delete: if isAdmin();
+    }
+
+    // prices, packages, contact details: public; payment details: signed-in customers
+    match /settings/public {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/payment {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /locations/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // location photos, stored as compressed images inside the document (free plan, no Storage)
+    match /photos/{id} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && (request.resource == null
+            || (request.resource.data.data is string && request.resource.data.data.size() < 900000));
+    }
+  }
+}
